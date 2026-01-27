@@ -1,0 +1,286 @@
+:root {
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+/*? ↑ Reset CSS */
+
+#themeToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  padding: 5px;
+  text-align: center;
+  background-color: light-dark(#d6d6d4, #77777710);
+  border: light-dark(#070709, #efefec) 1px solid;
+  padding: 0.3rem;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+#themeToggle:hover {
+  background-color: light-dark(#dadada20, #dadada20);
+  cursor: pointer;
+}
+
+html.force-dark {
+  color-scheme: dark;
+} /* Force le mode dark */
+
+html.force-light {
+  color-scheme: light;
+} /* Force le mode light */
+/*? ↑ Dark/Light th */
+
+body {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+  background-color: light-dark(#efedea, #070709);
+  color: light-dark(#070709, #efefec);
+  gap: 5rem;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 3.5rem;
+}
+
+.rules {
+  border: light-dark(#070709, #efefec) 1px solid;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: light-dark(#d6d6d4, #77777710);
+  margin-bottom: 1.5rem;
+  max-width: 70rem;
+  font-size: 2rem;
+}
+
+main svg {
+  scale: 15%;
+  display: none;
+}
+
+.scores {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10rem;
+}
+
+.scores2 {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10rem;
+}
+
+.totalScore {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.totalScoreValue {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+#playBTN {
+  background-color: light-dark(#d6d6d4, #77777710);
+  padding: 1rem;
+  font-size: 3rem;
+  border-radius: 1.2rem;
+  border: light-dark(#070709, #efefec) 1px solid;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  display: flex;
+}
+
+#playBTN:hover {
+  cursor: pointer;
+  background-color: light-dark(#dadada20, #dadada20);
+}
+
+.players {
+  display: flex;
+  gap: 15rem;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.ai {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.p_names {
+  font-weight: bold;
+  font-size: 2rem;
+}
+
+.unsecurisedPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  font-size: 1.12rem;
+}
+
+.aiUnsecurisedPointsValue {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.playerUnsecurisedPointsValue {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.ai img {
+  width: 150px;
+  height: 150px;
+  /* display: none; */
+  border-radius: 50%;
+}
+
+.avatar_wrapper {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.avatar_wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar_overlay {
+  position: absolute;
+  inset: 0;
+  background-color: light-dark(#dadada20, #dadada20);
+  color: light-dark(#070709, #efefec);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 4px;
+}
+
+.avatar_wrapper:hover .avatar_overlay {
+  opacity: 1;
+}
+
+#launch_dicesBTN {
+  background-color: light-dark(#d6d6d4, #77777710);
+  padding: 1rem;
+  font-size: 3rem;
+  border-radius: 1.2rem;
+  border: light-dark(#070709, #efefec) 1px solid;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#launch_dicesBTN:hover {
+  cursor: pointer;
+  background-color: light-dark(#dadada20, #dadada20);
+}
+
+.dice-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dice {
+  position: absolute;
+  top: -10%;
+  font-size: 2.2rem;
+  opacity: 0.12;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(200deg);
+  }
+}
+
+.playerScores {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.aiScores {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}

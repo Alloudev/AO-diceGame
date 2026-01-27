@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>AO - DiceGame</title>
+  </head>
+  <body>
+    <h1>DiceGame - Le 100</h1>
+    <p class="rules">
+      Le but du jeu est d'être le premier à atteindre 100 points. À chaque tour,
+      le joueur lance un dé : s'il obtient 2 à 6, il cumule ces points et peut
+      relancer ou choisir de garder ses points pour les ajouter à son score
+      total. S'il obtient 1, il perd les points accumulés durant ce tour et
+      passe la main. Le jeu continue jusqu'à ce qu'un joueur atteigne ou dépasse
+      100 points, devenant ainsi le vainqueur. C'est un jeu de chance et de
+      stratégie : saurez-vous risquer un lancer de plus ou jouer la sécurité ?
+    </p>
+    <main>
+      <div class="players">
+        <div class="player">
+          <div class="avatar_wrapper">
+            <img
+              id="playerAvatar"
+              src="./assets/img/base_avatar.jpg"
+              alt="Votre avatar"
+            />
+
+            <div class="avatar_overlay">
+              <span class="avatar-hover">Changer l'avatar</span>
+            </div>
+          </div>
+
+          <input
+            type="file"
+            name="avatar"
+            id="avatarInput"
+            accept="image/png, image/jpeg, image/jpg, image/gif, image/webp"
+            style="display: none"
+          />
+          <p class="p_names">Vous</p>
+          <div id="scores">
+            <div class="playerScores">
+              <div class="unsecurisedPoints">
+                <p class="playerUnsecurisedPointsTitle">Points accumulés :</p>
+                <p class="playerUnsecurisedPointsValue">0</p>
+              </div>
+              <div class="totalScore">
+                <h2>Score total :</h2>
+                <p class="totalScoreValue">0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ai">
+          <img
+            src="./assets/img/dicesensei.png"
+            alt="Image du Dice Sensei, joueur IA"
+          />
+          <p class="p_names">Dices Sensei</p>
+          <div id="scores2">
+            <div class="aiScores">
+              <div class="unsecurisedPoints">
+                <p class="aiUnsecurisedPointsTitle">Points accumulés :</p>
+                <p class="aiUnsecurisedPointsValue">0</p>
+              </div>
+              <div class="totalScore">
+                <h2>Score total :</h2>
+                <p class="totalScoreValue">0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <img
+        id="dice"
+        src="./assets/img/dice-six-faces-one.svg"
+        alt="Image du dés lancé"
+      />
+      <button id="playBTN">JOUER</button>
+      <button id="launch_dicesBTN">Lancer les dés</button>
+    </main>
+    <button id="themeToggle">🌙 / ☀️</button>
+    <div class="dice-bg"></div>
+  </body>
+  <script src="./js/main.js"></script>
+</html>
